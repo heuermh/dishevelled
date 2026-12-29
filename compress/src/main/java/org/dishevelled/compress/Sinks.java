@@ -115,7 +115,7 @@ public final class Sinks
                 @Override
                 public Writer openStream() throws IOException
                 {
-                    return new BufferedWriter(new OutputStreamWriter(new BlockCompressedOutputStream(outputStream, (File) null)));
+                    return new BufferedWriter(new OutputStreamWriter(new BlockCompressedOutputStream(outputStream, (Path) null)));
                 }
             };
     }
@@ -173,7 +173,27 @@ public final class Sinks
                 @Override
                 public Writer openStream() throws IOException
                 {
-                    return new BufferedWriter(new OutputStreamWriter(new BlockCompressedOutputStream(file)));
+                    return new BufferedWriter(new OutputStreamWriter(new BlockCompressedOutputStream(file.toPath())));
+                }
+            };
+    }
+
+    /**
+     * Create and return a new block compressed gzip (BGZF) char sink for the specified path.
+     *
+     * @since 1.9
+     * @param path path, must not be null
+     * @return a new block compressed gzip (BGZF) char sink for the specified path
+     */
+    public static CharSink bgzfFileCharSink(final Path path)
+    {
+        checkNotNull(path);
+        return new CharSink()
+            {
+                @Override
+                public Writer openStream() throws IOException
+                {
+                    return new BufferedWriter(new OutputStreamWriter(new BlockCompressedOutputStream(path)));
                 }
             };
     }

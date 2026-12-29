@@ -85,7 +85,7 @@ public final class Writers
     public static PrintWriter bgzfOutputStreamWriter(final OutputStream outputStream) throws IOException
     {
         checkNotNull(outputStream);
-        return new PrintWriter(new BufferedWriter(new OutputStreamWriter(new BlockCompressedOutputStream(outputStream, (File) null))), false);
+        return new PrintWriter(new BufferedWriter(new OutputStreamWriter(new BlockCompressedOutputStream(outputStream, (Path) null))), false);
     }
 
     /**
@@ -254,7 +254,7 @@ public final class Writers
         }
         else if (isBgzfFile(file))
         {
-            return new PrintWriter(new BufferedWriter(new OutputStreamWriter(new BlockCompressedOutputStream(file))), false);
+            return new PrintWriter(new BufferedWriter(new OutputStreamWriter(new BlockCompressedOutputStream(new FileOutputStream(file, append), (Path) null))), true);
         }
         else if (isGzipFile(file))
         {
